@@ -56,9 +56,13 @@ now _Build_ - _Make Project_ should already work
 * Open the Maven projects view: _View_ - _Tool Windows_  - _Maven Projects_
 * Open the _Lifecycle_ node of an of the maven projects and then just double click any of the lifecycle events
 
+## Gotchas
+### Android SDK manager
+When you update the SDK tools, it may fail and leave you with an empty `$ANDROID_HOME/tools` directory:  
+see [Stackoverflow: Updating Android SDK: “A folder failed to be moved.”](http://stackoverflow.com/questions/8555131/updating-android-sdk-a-folder-failed-to-be-moved)  
 
-    
-
+### IntelliJ generate sources
+This seems to depend on the order of the dependencies: when the `Android SDK` dependency comes after `Maven: org.androidannotations:androidannotations:4.1.0` then androidannotations-annotation processor is not run and the generated sources are missing.
 
 
 
