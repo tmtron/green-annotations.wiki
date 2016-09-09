@@ -2,6 +2,8 @@
 
 ## Prerequisites
 
+the Android SDK is required to run the tests
+
 * Android SDK
   * see [Android Studio - Download options - Get just the command line tools](https://developer.android.com/studio/index.html#downloads)
   * SDK platform tools
