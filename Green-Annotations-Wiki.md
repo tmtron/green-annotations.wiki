@@ -11,7 +11,7 @@
 
 ## Maven
 * [Apache Maven Installation](https://maven.apache.org/install.html)
-* when maven is installed, just run: `mvn clean install`
+* when maven is installed, just run: `mvn install`
 
 ## IntelliJ IDE
 TODO
