@@ -16,26 +16,45 @@ The project can also be built without Android SDK, but the Android SDK is requir
 * build and install with tests: `mvn install`
 * build and install with tests: `mvn -Dmaven.test.skip=true install`
 
-## Building with IntelliJ IDE
+## IntelliJ IDE
+
+### Project configuration
 IntelliJ has built in Maven support, so you can just import the Maven project (Hint: select the root directory, where the top-most `pom.xml` file is located).  
 The Maven import already does most of the setup, but there are some settings, that we need to adjust after the project import.
 
-* Project Structure
-  * Platform Settings
-    * SDKs: check that you have a valid JAVA SDK and a valid Android SDK for platform 17. If not, add them.  
+* _Project Structure_
+  * _Platform Settings_
+    * _SDKs:_ check that you have a valid JAVA SDK and a valid Android SDK for platform 17. If not, add them.  
       **IMPORTANT**: after adding the Android SDK, you may need to restart the IDE see [Stackoverflow: I can't get IntelliJ to recognise my Android SDK](http://stackoverflow.com/a/28785805/6287240)
-* Project
-  * set the default `Project SDK` to a Java 1.8 SDK
-  * set the project language level to: `7 - Diamonds, ARM, multi-catch etc.`
-* Facets
-  * Android (green-annotations-test)
-    * Structure
-      * Manifest file: correct the path to reference the `AndroidManifest.xml` file in `src/main`
-      * Resources directory: correct the path to reference the `res` directory in `src/main`
-    * Maven: deactivate the following check-boxes, so that our changes in the `Structure` tab-sheet will not get overwritten when we re-import the configuration from the maven `pom.xml` files
-      * `Manifest file path`
-      * `Resources directory path`
- 
+* _Project_
+  * set the default _Project SDK_ to a Java 1.8 SDK
+  * set the _Project language level_ to: `7 - Diamonds, ARM, multi-catch etc.`
+* _Facets_
+  * _Android (green-annotations-test)_
+    * _Structure_
+      * _Manifest file_: correct the path to reference the `AndroidManifest.xml` file in `src/main`
+      * _Resources directory_: correct the path to reference the `res` directory in `src/main`
+    * _Maven_: deactivate the following check-boxes, so that our changes in the _Structure_ tab-sheet will not get overwritten when we re-import the configuration from the maven `pom.xml` files
+      * _Manifest file path_
+      * _Resources directory path_
+
+now _Build_ - _Make Project_ should already work 
+
+### Running JUnit tests
+* open a test file: e.g. `green-annotations-test/src/test/java/com/tmtron/greenannotations/test/GreenEventBusActivityTest.java` 
+* click _Run_ - _Run_ to execute the JUnit test  
+  * when you see a window with 2 options, select the one at the bottom (with the 2 red/green arrows)
+  * when you see this error:  `!!! JUnit version 3.8 or later expected`  
+    you have to move the JUnit dependency before the Android dependency:
+    * open _File_ - _Project Structure_ - _Project Settings_ - _Modules_
+    * select _green-annotations-test_
+    * go to the _Dependencies_ tab-sheet
+    * move the JUnit dependency (`Maven: junit:junit:4.12`) to the very top (even before `Maven Android API 17 Platform`)
+    * see [http://stackoverflow.com/a/2431427/6287240](Stackoverflow)
+
+
+
+
     
 
 
