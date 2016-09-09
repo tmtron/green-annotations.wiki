@@ -52,7 +52,9 @@ now _Build_ - _Make Project_ should already work
     * move the JUnit dependency (`Maven: junit:junit:4.12`) to the very top (even before `Maven Android API 17 Platform`)
     * see [http://stackoverflow.com/a/2431427/6287240](Stackoverflow)
 
-
+### Running Maven inside IntelliJ
+* Open the Maven projects view: _View_ - _Tool Windows_  - _Maven Projects_
+* Open the _Lifecycle_ node of an of the maven projects and then just double click any of the lifecycle events
 
 
     
