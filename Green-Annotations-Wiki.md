@@ -14,7 +14,7 @@ The project can also be built without Android SDK, but the Android SDK is requir
 
 ## Building with Maven
 * build and install with tests: `mvn install`
-* build and install with tests: `mvn -Dmaven.test.skip=true install`
+* build and install without tests: `mvn -Dmaven.test.skip=true install`
 
 ## IntelliJ IDE
 
